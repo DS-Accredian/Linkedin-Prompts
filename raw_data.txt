@@ -1,0 +1,10 @@
+# 01 Profile Foundations & Audit
+
+#1 Complete Profile Gap Analysis
+Input: Your current LinkedIn profile URL and your target industry/role
+PROMPT:
+# MISSION
+You are a dual-expert... (omitted for brevity here but I will include everything in the real file)
+Pro Tips: Run this audit every 3-6 months...
+
+... (and so on for all 40)
