@@ -7,46 +7,46 @@ def apply_styles():
 
         :root {
             --linkedin-blue: #0077B5;
-            --bg-light: #F3F6F8;
-            --card-bg: #FFFFFF;
+            --bg-color: #F3F6F8;
             --text-main: #1D2226;
+            --card-bg: #FFFFFF;
+            --sidebar-bg: #FFFFFF;
             --premium-gold: #C37D16;
             --border-color: #DEE3E7;
         }
 
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #000000;
+                --text-main: #E1E9EE;
+                --card-bg: #1D2226;
+                --sidebar-bg: #1D2226;
+                --border-color: #444b52;
+            }
+        }
+
         .stApp {
-            background-color: var(--bg-light) !important;
-            color: var(--text-main) !important;
+            background-color: var(--bg-color);
+            color: var(--text-main);
             font-family: 'Inter', sans-serif;
         }
 
-        /* Visibility for all text */
-        .stApp [data-testid="stMarkdownContainer"] p, 
-        .stApp [data-testid="stMarkdownContainer"] h1,
-        .stApp [data-testid="stMarkdownContainer"] h2,
-        .stApp [data-testid="stMarkdownContainer"] h3,
-        .stApp [data-testid="stMarkdownContainer"] li,
-        .stApp label,
-        .stApp .stText,
-        .stApp span {
-            color: var(--text-main) !important;
-        }
-
+        /* Primary Headings */
         h1, h2, h3 {
             font-family: 'Outfit', sans-serif;
             color: var(--linkedin-blue) !important;
             font-weight: 700;
         }
 
+        /* Generic Text Visibility */
+        .stApp p, .stApp label, .stApp span, .stApp li {
+            color: var(--text-main);
+        }
+
         /* Sidebar Visibility */
         [data-testid="stSidebar"] {
-            background-color: #FFFFFF !important;
+            background-color: var(--sidebar-bg) !important;
             border-right: 1px solid var(--border-color);
-        }
-        
-        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3 {
-            color: var(--text-main) !important;
         }
 
         /* BUTTON FIX - FORCE WHITE TEXT */
@@ -55,20 +55,12 @@ def apply_styles():
             border-radius: 24px !important;
             border: none !important;
             padding: 0.6rem 2.5rem !important;
+            color: #FFFFFF !important;
         }
 
-        /* Override the global markdown color specifically for buttons */
-        .stApp .stButton > button [data-testid="stMarkdownContainer"] p,
-        .stApp .stButton > button [data-testid="stMarkdownContainer"],
-        .stApp .stButton > button p,
-        .stApp .stButton > button span,
-        .stApp .stButton > button div,
-        .stApp .stButton > button label,
-        .stApp .stButton > button * {
+        .stButton > button p, .stButton > button span {
             color: #FFFFFF !important;
-            fill: #FFFFFF !important;
             font-weight: 700 !important;
-            font-size: 1rem !important;
         }
 
         .stButton>button:hover {
@@ -83,13 +75,13 @@ def apply_styles():
 
         /* Expert Tips */
         .expert-tip {
-            background-color: #FFF9F2 !important;
+            background-color: var(--card-bg) !important;
             padding: 1.5rem;
             border-radius: 8px;
             border-left: 5px solid var(--premium-gold);
             margin: 1.5rem 0;
-            color: #855B1B !important;
-            font-size: 0.95rem;
+            color: var(--text-main) !important;
+            border: 1px solid var(--border-color);
         }
         
         .expert-tip-header {
@@ -101,10 +93,24 @@ def apply_styles():
             margin-bottom: 8px;
         }
 
+        /* Fix for segmented control and pills text visibility */
+        div[data-testid="stPills"] button, 
+        div[data-testid="stSegmentedControl"] button {
+            color: var(--text-main) !important;
+        }
+
+        /* Active state for chips */
+        div[data-testid="stPills"] button[aria-selected="true"], 
+        div[data-testid="stSegmentedControl"] button[aria-selected="true"] {
+            background-color: var(--linkedin-blue) !important;
+            color: #FFFFFF !important;
+        }
+
         code {
             color: var(--linkedin-blue) !important;
             background-color: rgba(0, 119, 181, 0.05) !important;
             border: 1px solid rgba(0, 119, 181, 0.1);
         }
+        </style>
         </style>
     """, unsafe_allow_html=True)
